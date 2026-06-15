@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活在缝隙里的，2.7亿人的零工人生</title>
+    <style>
+        /* ==================== 1. 全局与内蒙古博物院同款古绢宣纸色 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Noto Serif SC", "Source Han Serif SC", "PingFang SC", serif;
+        }
+
+        html {
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            /* 精确提取自你第一张参考图底部的古绢、老宣纸暖灰色调 */
+            background-color: #cbbeaf; 
+            color: #2c2520;
+            overflow-x: hidden;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* 宣纸微弱烟云感与环境光渐变层（致敬参考图1中央的微亮感） */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 248, 240, 0.25) 0%, rgba(0, 0, 0, 0.06) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==================== 背景图核心调色（完美融合你的素描三人图） ==================== */
+        .sketch-background-target {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            /* 提示：在此处换上你上传的第二张三人素描群像图 */
+            background-image: url('背景图.png'); 
+            background-size: cover;
+            background-position: center;
+            
+            /* 正片叠底：核心魔法。它会过滤掉素描图的白色背景，让黑色线条完美渗透进古绢底色中 */
+            mix-blend-mode: multiply; 
+            
+            /* 考虑到网页前方有文字，将透明度控制在 0.38 左右，既能看清精致的线稿，又不会抢夺标题视线 */
+            opacity: 0.38; 
+            z-index: 0;
+            pointer-events: none;
+            
+            /* 调色滤镜：微调对比度与亮度，让素描的碳笔灰色更加温润，完美契合博物馆风 */
+            filter: grayscale(100%) contrast(102%) brightness(98%);
+        }
+
+        /* ==================== 2. 顶部高级感导航栏 ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 35px 6%;
+            z-index: 100;
+            /* 导航栏上半部分微透底色 */
+            background: linear-gradient(to bottom, rgba(203, 190, 175, 0.96), rgba(203, 190, 175, 0));
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #4a3e35;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            color: #7a6e65;
+            border-left: 1px solid #7a6e65;
+            padding-left: 12px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #4a3e35;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 6px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #8c2d19; /* 黛赭色点缀 */
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 1.5px;
+            background-color: #8c2d19;
+        }
+
+        /* ==================== 3. 主视觉核心区 ==================== */
+        .hero-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 15%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-group {
+            max-width: 800px;
+            animation: fadeInCanvas 1.5s ease-out forwards;
+        }
+
+        .main-title {
+            font-size: 3.2rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: #1c1714;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        .main-title span.focus {
+            font-weight: 700;
+            color: #0e0c0b;
+        }
+
+        .main-title span.highlight-box {
+            border-bottom: 2px solid #8c2d19;
+            padding-bottom: 2px;
+            margin: 0 6px;
+        }
+
+        .sub-summary {
+            font-size: 1.05rem;
+            color: #4a3e35;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.85;
+        }
+
+        /* 展开画卷按钮样式调优（完全像素级致敬参考图1底部的“了解详情”按钮） */
+        .action-area {
+            margin-top: 50px;
+            animation: fadeInCanvas 1.5s ease-out forwards 0.5s;
+            opacity: 0;
+        }
+
+        .enter-btn {
+            display: inline-block;
+            padding: 12px 45px;
+            border: 1px solid #4a3e35;
+            background: rgba(247, 243, 235, 0.3);
+            color: #2c2520;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            border-radius: 2px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .enter-btn::before, .enter-btn::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border: 1px solid #8c2d19;
+        }
+        .enter-btn::before { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+        .enter-btn::after { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+        .enter-btn:hover {
+            background: #4a3e35;
+            color: #cbbeaf;
+            border-color: #4a3e35;
+        }
+
+        .pagination-hint {
+            position: absolute;
+            bottom: 50px;
+            font-family: "Georgia", serif;
+            font-size: 0.85rem;
+            color: #7a6e65;
+            letter-spacing: 2px;
+        }
+
+        /* ==================== 4. 展开后的震撼叙事引言区 ==================== */
+        .narrative-intro-section {
+            min-height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #beae9e; /* 稍深一层的宣纸中轴色，营造画卷缓缓拉开的沉浸感 */
+            padding: 80px 15%;
+            position: relative;
+            z-index: 3;
+            border-top: 1px solid rgba(74, 62, 53, 0.15);
+        }
+
+        .narrative-text {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #1c1714;
+            text-align: center;
+            line-height: 2;
+            letter-spacing: 3px;
+            max-width: 900px;
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(4px);
+            transition: all 1.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .narrative-intro-section.visible .narrative-text {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .scrolling-number {
+            font-family: "Georgia", serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: #8c2d19; 
+            margin: 0 4px;
+            display: inline-block;
+            min-width: 100px;
+            text-align: center;
+            border-bottom: 2px solid rgba(140, 45, 25, 0.3);
+        }
+
+        .narrative-text em {
+            font-style: normal;
+            font-weight: 600;
+            color: #000;
+        }
+
+        /* ==================== 5. 中式画卷数据纪实板块 ==================== */
+        .data-section {
+            padding: 100px 10%;
+            position: relative;
+            z-index: 3;
+            background-color: #b5a494; /* 压轴底面，拉开数据卡片与纸张背景的对比度 */
+            border-top: 1px solid rgba(74, 62, 53, 0.2);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            display: block;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px dashed rgba(74, 62, 53, 0.3);
+            transition: filter 0.5s ease;
+        }
+
+        .data-row {
+            display: grid;
+            grid-template-columns: 4.5fr 5.5fr; 
+            gap: 50px;
+            margin-bottom: 80px;
+            background-color: rgba(247, 243, 235, 0.7); /* 宣纸白卡片衬底 */
+            padding: 40px;
+            border: 1px solid rgba(74, 62, 53, 0.15);
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .data-row::before, .data-row::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 1px solid rgba(140, 45, 25, 0.4);
+        }
+        .data-row::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .data-row::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .click-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(181, 164, 148, 0.8); /* 雾面古绢包边色 */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .click-hint-btn {
+            padding: 10px 30px;
+            border: 1px solid #8c2d19;
+            background: #f7f3eb;
+            color: #8c2d19;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+
+        .text-image-wrap, .chart-image-wrap {
+            height: 340px; 
+            opacity: 0;
+            filter: blur(5px);
+            transform: scale(0.98);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .data-row.active {
+            background-color: rgba(247, 243, 235, 0.95);
+            cursor: default;
+        }
+
+        .data-row.active .click-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .data-row.active .text-image-wrap,
+        .data-row.active .chart-image-wrap {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+
+        .data-row.active .chart-image-wrap {
+            transition-delay: 0.2s;
+        }
+
+        /* ==================== 6. 动画与响应式 ==================== */
+        @keyframes fadeInCanvas {
+            from { opacity: 0; transform: translateY(15px); filter: blur(2px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .main-title { font-size: 2.2rem; line-height: 1.5; }
+            .hero-container { padding: 0 8%; }
+            .narrative-text { font-size: 1.2rem; line-height: 1.8; }
+            .scrolling-number { font-size: 2rem; min-width: 70px; }
+            .data-row { grid-template-columns: 1fr; gap: 30px; padding: 20px; }
+            .text-image-wrap, .chart-image-wrap { height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sketch-background-target"></div>
+
+    <nav>
+        <div class="logo-area">
+            <span class="logo-title">专题纪实</span>
+            <span class="logo-sub">GIG ECONOMY</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">介绍</a>
+            <a href="#narrative-anchor">数据纪实</a>
+            <a href="#">马路蹲活</a>
+            <a href="#">外卖小哥</a>
+            <a href="#">短剧演员</a>
+            <a href="#">结束语</a>
+        </div>
+    </nav>
+
+    <section class="hero-container">
+        <div class="title-group">
+            <h1 class="main-title">
+                生活在<span class="focus">缝隙</span>里的，<br>
+                <span class="highlight-box">2.7亿</span>人的零工人生
+            </h1>
+            <p class="sub-summary">
+                时代画布的经纬之间，总有一些身影在规则的缝隙里寻找立足之地。他们是清晨街角等待雇主的臂膀，是风雨中奔跑的骑手，是镜头前瞬间燃烧的微光。
+            </p>
+        </div>
+
+        <div class="action-area">
+            <a href="#narrative-anchor" class="enter-btn">展开画卷</a>
+        </div>
+
+        <div class="pagination-hint">〈  01  /  05  〉</div>
+    </section>
+
+    <section class="narrative-intro-section" id="narrative-anchor">
+        <div class="narrative-text" id="narrative-text">
+            如今我国零工人数已达<span class="scrolling-number" id="roll-num">0.0</span>亿人，<br>
+            平均<em>10</em>个劳动人口中就有<em>3</em>个人在灵活就业。
+        </div>
+    </section>
+
+    <section class="data-section">
+        <div class="data-row" onclick="revealData(this)">
+            <div class="click-overlay">
+                <div class="click-hint-btn">点击展开 · 零工人数增长趋势</div>
+            </div>
+            <div class="text-image-wrap">
+                <img class="image-placeholder" src="" alt="[ 请在此处插入：零工人数增长文字描述图片 ]">
+            </div>
+            <div class="chart-image-wrap">
+                <img class="image-placeholder" src="" alt="[ 请在此处插入：零工增长折线图图片 ]">
+            </div>
+        </div>
+
+        <div class="data-row" onclick="revealData(this)">
+            <div class="click-overlay">
+                <div class="click-hint-btn">点击展开 · 零工职业分类图谱</div>
+            </div>
+            <div class="text-image-wrap">
+                <img class="image-placeholder" src="" alt="[ 请在此处插入：职业分类文字描述图片 ]">
+            </div>
+            <div class="chart-image-wrap">
+                <img class="image-placeholder" src="" alt="[ 请在此处插入：零工职业分类饼图图片 ]">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function revealData(element) {
+            element.classList.add('active');
+        }
+
+        const narrativeSection = document.getElementById('narrative-anchor');
+        const rollNumSpan = document.getElementById('roll-num');
+        let hasAnimated = false; 
+
+        function animateNumber(target, duration) {
+            let startTime = null;
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                const currentValue = (easeProgress * target).toFixed(1);
+                rollNumSpan.innerText = currentValue;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    rollNumSpan.innerText = target.toFixed(1); 
+                }
+            }
+            window.requestAnimationFrame(step);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    narrativeSection.classList.add('visible');
+                    setTimeout(() => {
+                        animateNumber(2.7, 2000);
+                    }, 600);
+                    hasAnimated = true; 
+                }
+            });
+        }, { threshold: 0.3 }); 
+
+        observer.observe(narrativeSection);
+    </script>
+
+</body>
+</html>
